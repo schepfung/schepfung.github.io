@@ -2,6 +2,6 @@
 @import "components/footer.css";
 
 body {
-  font-family: monospace;
+  font-family: sans-serif;
   max-width: 768px;
 }
