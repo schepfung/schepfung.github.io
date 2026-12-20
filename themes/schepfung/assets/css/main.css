@@ -1,0 +1,7 @@
+@import "components/header.css";
+@import "components/footer.css";
+
+body {
+  font-family: monospace;
+  max-width: 768px;
+}

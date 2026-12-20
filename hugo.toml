@@ -1,0 +1,4 @@
+baseURL = 'https://schepfung.github.io/'
+locale = 'en-US'
+title = 'Schepfung'
+theme = 'schepfung'
