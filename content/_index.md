@@ -152,8 +152,8 @@ printLine("Hello, world!");
 ### Times Table
 
 ```schepfung
-for i in rangeInclusive(2, 9) {
-    for j in rangeInclusive(1, 9) do
+for i in inclusiveRange(2, 9) {
+    for j in inclusiveRange(1, 9) do
         printLine("${i} * ${j} = ${i * j}");
 
     printLine();
@@ -163,7 +163,7 @@ for i in rangeInclusive(2, 9) {
 ### Triangular Star
 
 ```schepfung
-for i in rangeInclusive(1, 20) {
+for i in inclusiveRange(1, 20) {
     for range(i) do
         print("*");
 
@@ -174,7 +174,7 @@ for i in rangeInclusive(1, 20) {
 ### 99 Bottles of Beer
 
 ```schepfung
-for i in rangeInclusive(99, 0, -1) {
+for i in inclusiveRange(99, 0, -1) {
     if i === 0 {
         printLine("No more bottles of beer on the wall, no more bottles of beer. ");
         printLine("Go to the store and buy some more, 99 bottles of beer on the wall.");
@@ -193,6 +193,6 @@ for i in rangeInclusive(99, 0, -1) {
 ```schepfung
 let n = inputInteger();
 
-for i in rangeInclusive(1, n) do
+for i in inclusiveRange(1, n) do
     printLine(i);
 ```
