@@ -20,7 +20,7 @@ let port = Port.from(readEnvironment("PORT"))
     };
 
 printLine("Listening on port ${port}");
-server.serve();
+server.serve(port);
 ```
 
 ## Why _Schepfung_?
