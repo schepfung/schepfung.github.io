@@ -6,6 +6,23 @@ draft = false
 
 You can't write wrong code in [**Schepfung**](https://github.com/schepfung).
 
+```schepfung
+let Port: Type = UnsignedInteger16 > 0;
+
+let port = Port.from(readEnvironment("PORT"))
+    handle (_: KeyError) {
+        printLine("Port not provided, using default 8080");
+        yield 8080;
+    }
+    handle (_: ConstraintViolationError | ParseError) {
+        printErrorLine("Invalid port value, quitting with 1");
+        quit 1;
+    };
+
+printLine("Listening on port ${port}");
+server.serve();
+```
+
 ## Why _Schepfung_?
 
 Like [Rust](https://rust-lang.org), _Schepfung_ emerged from a desire to make programs both
@@ -83,9 +100,9 @@ let result: Integer32 ! DanglingPointerError = scope {
     yield selectRandomly(guardedPointerTo(a), guardedPointerTo(b));
 };
 
-println(result)
+printLine(result)
     handle (_: DanglingPointerError)
-        println("freed before access!");
+        printErrorLine("freed before access!");
 ```
 
 _Schepfung_ takes a different approach by distinguishing between `Pointer` and `GuardedPointer`.
@@ -129,7 +146,7 @@ A programming language should be a tool for expressing thought, not an additiona
 ### "Hello, world!" Program
 
 ```schepfung
-println("Hello, world!");
+printLine("Hello, world!");
 ```
 
 ### Times Table
@@ -137,9 +154,9 @@ println("Hello, world!");
 ```schepfung
 for i in rangeInclusive(2, 9) {
     for j in rangeInclusive(1, 9) do
-        println("${i} * ${j} = ${i * j}");
+        printLine("${i} * ${j} = ${i * j}");
 
-    println();
+    printLine();
 };
 ```
 
@@ -150,7 +167,7 @@ for i in rangeInclusive(1, 20) {
     for range(i) do
         print("*");
 
-    println();
+    printLine();
 };
 ```
 
@@ -159,14 +176,14 @@ for i in rangeInclusive(1, 20) {
 ```schepfung
 for i in rangeInclusive(99, 0, -1) {
     if i === 0 {
-        println("No more bottles of beer on the wall, no more bottles of beer. ");
-        println("Go to the store and buy some more, 99 bottles of beer on the wall.");
+        printLine("No more bottles of beer on the wall, no more bottles of beer. ");
+        printLine("Go to the store and buy some more, 99 bottles of beer on the wall.");
     } else if i === 1 {
-        println("1 bottle of beer on the wall, 1 bottle of beer. ");
-        println("Take one down and pass it around, no more bottles of beer on the wall. "):
+        printLine("1 bottle of beer on the wall, 1 bottle of beer. ");
+        printLine("Take one down and pass it around, no more bottles of beer on the wall. "):
     } else {
-        println(f"{i} bottles of beer on the wall, {i} bottles of beer. ");
-        println(f"Take one down and pass it around, {i-1} bottles of beer on the wall. ");
+        printLine(f"{i} bottles of beer on the wall, {i} bottles of beer. ");
+        printLine(f"Take one down and pass it around, {i-1} bottles of beer on the wall. ");
     };
 };
 ```
@@ -177,5 +194,5 @@ for i in rangeInclusive(99, 0, -1) {
 let n = inputInteger();
 
 for i in rangeInclusive(1, n) do
-    println(i);
+    printLine(i);
 ```
