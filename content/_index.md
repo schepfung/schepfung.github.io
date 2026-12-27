@@ -9,13 +9,16 @@ You can't write wrong code in [**Schepfung**](https://github.com/schepfung).
 ```schepfung
 let Port: Type = UnsignedInteger16 > 0;
 
-let port = Port.from(readEnvironment("PORT"))
+let port = Port.from(process::readEnvironment("PORT"))
     handle (_: KeyError) {
         printLine("Port not provided, using default 8080");
         yield 8080;
     }
     handle (_: ConstraintViolationError | ParseError) {
-        printErrorLine("Invalid port value, quitting with 1");
+        printLine(
+            "Invalid port value, quitting with 1",
+            stream: std::stderr(),
+        );
         quit 1;
     };
 
@@ -102,7 +105,7 @@ let result: Integer32 ! DanglingPointerError = scope {
 
 printLine(result)
     handle (_: DanglingPointerError)
-        printErrorLine("freed before access!");
+        printLine("freed before access!", stream: io::stderr());
 ```
 
 _Schepfung_ takes a different approach by distinguishing between `Pointer` and `GuardedPointer`.
@@ -191,7 +194,7 @@ for i in inclusiveRange(99, 0, -1) {
 ### Print up to N
 
 ```schepfung
-let n = inputInteger();
+let n: Integer = inputInteger() handle quit 1;
 
 for i in inclusiveRange(1, n) do
     printLine(i);
