@@ -34,7 +34,7 @@ Schepfung source files use the `.schepf` extension. Save the following as `hello
 repository directory:
 
 ```schepfung
-printLine("Hello, world!") handle quit 1;
+printLine("Hello, world!");
 ```
 
 Compile and run it:
@@ -48,9 +48,8 @@ build/schc -o hello hello.schepf
 Hello, world!
 ```
 
-`printLine` writes the value followed by a line feed. It can fail when the output stream cannot be
-written to. The `handle quit 1` says to end the program with exit status 1 if that operation
-produces a fault. We will return to faults in section 6.
+`printLine` writes the value followed by a line feed. We will return to the question of
+what happens when output fails in section 6.
 
 Consult the [compiler README](https://github.com/schepfung/schepfung#현재-컴파일러-실행) and
 [Core 1.0 specification](https://github.com/schepfung/schepfung/blob/main/docs/core/1.0.md) for
@@ -64,7 +63,7 @@ Use `let` to introduce a name and `hold` to introduce a mutable variable.
 let limit: Integer32 = 10;
 hold count = 0;
 count = count + 1;
-printLine(count) handle quit 1;
+printLine(count);
 ```
 
 The type annotation follows a colon. If the type can be inferred, it can be omitted. Here, the
@@ -74,7 +73,7 @@ can also be written explicitly as `*Integer32`:
 ```schepfung
 let total: *Integer32 = 0;
 total = 42;
-printLine(total) handle quit 1;
+printLine(total);
 ```
 
 This distinction belongs to the type system, not just the spelling of a declaration.
@@ -94,7 +93,7 @@ If you know expression-oriented languages, much of Schepfung will feel familiar.
 ```schepfung
 let number: Integer32 = 7;
 let description = if number > 0 then "positive" else "non-positive";
-printLine(description) handle quit 1;
+printLine(description);
 ```
 
 The word `then` marks the boundary between the condition and the following expression.
@@ -109,7 +108,7 @@ while index < 5 {
     total = total + index;
     index = index + 1;
 };
-printLine(total) handle quit 1;
+printLine(total);
 ```
 
 This prints `10`. Notice the semicolon after the closing brace of the loop.
@@ -123,7 +122,7 @@ let result = scope {
     let intermediate = 6;
     yield intermediate * 7;
 };
-printLine(result) handle quit 1;
+printLine(result);
 ```
 
 The result is `42`. `yield` exits the closest value-producing scope; `return` exits a function.
@@ -137,7 +136,7 @@ A function is a value. Use `function` to create it and bind that value to a name
 let add = function(left: Integer32, right: Integer32): Integer32 {
     return left + right;
 };
-printLine(add(20, 22)) handle quit 1;
+printLine(add(20, 22));
 ```
 
 The return type is written after the parameter list. A function definition is an expression
@@ -155,7 +154,7 @@ A value may belong to any of several types. Combine those types with the union o
 ```schepfung
 let nickname: String | Null = null;
 let displayName: String = nickname ?? "anonymous";
-printLine(displayName) handle quit 1;
+printLine(displayName);
 ```
 
 Here, `String | Null` is a union of two ordinary value types. The `??` operator evaluates
@@ -167,15 +166,15 @@ of an immutable nullable value against `null` lets the corresponding branch work
 non-null type.
 
 ```schepfung
-let name: String | Null = inputLine() handle;
+let name: String | Null = null;
 let label = match getType(name) {
     String then name,
     Null then "unknown",
 };
-print(label) handle quit 1;
+print(label);
 ```
 
-A match evaluates its subject once and selects a matching branch. A type match can distinguish
+Try changing `null` to a string. A match evaluates its subject once and selects a matching branch. A type match can distinguish
 the actual member of a union. Branches must cover the possible cases, either explicitly or
 with an `otherwise` branch.
 
@@ -183,6 +182,19 @@ with an `otherwise` branch.
 
 This is one of the central ideas of Schepfung. An operation may be valid to attempt even when
 success cannot be guaranteed. Failure is not the same thing as a legitimate absence of a value.
+
+Recall the first program in this guide. A write can fail, so `printLine` has the return type
+`Null ! WriteError`. You can choose to discard its result, including the possible fault, or
+explicitly handle the write failure:
+
+```schepfung
+printLine("Hello, world!");
+printLine("Hello, world!") handle quit 1;
+```
+
+The first statement discards the result of `printLine`, even if it contains a fault. The second
+ends the program with exit status 1 if the output operation fails. Use the latter when successful
+output matters to the program's contract.
 
 Consider the return contract of a line-reading operation:
 
